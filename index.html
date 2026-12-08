@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#fff8eb" />
-    <meta name="description" content="按住橘子，慢慢向下剥。看看你能剥出多长的一整条橘子皮。" />
+    <meta name="description" content="每颗橘子都有不同路线。按住亮点，沿着弯曲轨迹剥下一整条橘子皮。" />
     <title>橘皮不断 — 一口气剥出一整条</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='53' r='38' fill='%23f28a21'/%3E%3Cpath d='M50 18c7-13 23-13 30-8-5 12-17 17-30 8' fill='%234c8c52'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./style.css" />
@@ -25,9 +25,9 @@
       <section class="game-card" aria-labelledby="gameTitle">
         <div class="intro-row">
           <div>
-            <p class="eyebrow">一根手指 · 一口气</p>
-            <h1 id="gameTitle">把橘子皮，<span>完整地</span>剥下来。</h1>
-            <p class="subtitle">别着急，慢慢来。断了就要从头再剥。</p>
+            <p class="eyebrow">一根手指 · 每局新路线</p>
+            <h1 id="gameTitle">跟着路线，<span>剥到底。</span></h1>
+            <p class="subtitle">每颗橘子，纹路都不一样。偏离路线，橘皮就会断。</p>
           </div>
           <div class="best-chip" aria-label="个人最好成绩">
             <span class="best-label">我的最长</span>
@@ -37,9 +37,9 @@
 
         <div class="play-area" id="playArea">
           <div class="sun-glow" aria-hidden="true"></div>
-          <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">准备好了吗？</span></div>
+          <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">点开始，生成一条新路线</span></div>
 
-          <svg class="orange-scene" id="orangeScene" viewBox="0 0 360 390" role="img" aria-label="一颗等待剥开的新鲜橘子">
+          <svg class="orange-scene" id="orangeScene" viewBox="0 0 360 390" role="img" aria-label="一颗带有随机剥皮路线的橘子">
             <defs>
               <radialGradient id="orangeGrad" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#ffc85e"/><stop offset=".55" stop-color="#ff9b2e"/><stop offset="1" stop-color="#e96818"/></radialGradient>
               <radialGradient id="innerGrad" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffe1a2"/><stop offset=".65" stop-color="#ffc05a"/><stop offset="1" stop-color="#ed8a27"/></radialGradient>
@@ -60,8 +60,11 @@
             <path d="M176 86c2-12 6-21 15-27" fill="none" stroke="#99602b" stroke-width="8" stroke-linecap="round"/>
             <path d="M188 59c16-17 36-17 47-8-8 19-26 27-47 17" fill="#56894c"/>
             <path d="M190 65c14-4 27-8 40-13" fill="none" stroke="#a4bb70" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-            <path id="peelStrip" d="M180 82 C135 99 103 136 100 174 C95 222 132 257 178 266 C226 276 262 240 252 198 C246 164 219 147 191 152 C169 157 161 177 168 193 C173 204 188 206 195 199 C201 192 197 184 191 184 C186 184 185 190 189 192 C215 202 235 225 246 258 C260 300 290 309 313 335" fill="none" stroke="url(#peelGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="peelHighlight" d="M180 82 C135 99 103 136 100 174 C95 222 132 257 178 266 C226 276 262 240 252 198 C246 164 219 147 191 152 C169 157 161 177 168 193 C173 204 188 206 195 199 C201 192 197 184 191 184 C186 184 185 190 189 192 C215 202 235 225 246 258 C260 300 290 309 313 335" fill="none" stroke="#ffd282" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path id="guidePath" d="" fill="none" stroke="#fff3d8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12" opacity=".94"/>
+            <path id="peelStrip" d="" fill="none" stroke="url(#peelGrad)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="peelHighlight" d="" fill="none" stroke="#ffe0a0" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+            <circle id="pathStart" cx="180" cy="86" r="8" fill="#fffaf0" stroke="#ed8a27" stroke-width="4"/>
+            <circle id="routeDot" cx="180" cy="86" r="7" fill="#fffaf0" stroke="#d76e1d" stroke-width="3" opacity="0"/>
             <g id="tearMark" opacity="0"><path d="M156 181l12-8-2 12 13-3-9 11" fill="none" stroke="#ba4b20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 196l-9 8m44-34 8-9" stroke="#ba4b20" stroke-width="3" stroke-linecap="round"/></g>
           </svg>
 
@@ -73,13 +76,13 @@
 
           <button class="start-button" id="startButton" type="button">
             <span class="button-icon" aria-hidden="true">↓</span>
-            <span id="buttonLabel">开始剥橘子</span>
+            <span id="buttonLabel">开始新一局</span>
           </button>
-          <p class="gesture-hint" id="gestureHint">按住橘子，稳稳地向下拖</p>
+          <p class="gesture-hint" id="gestureHint">按住橘子顶部亮点，沿虚线左右跟随</p>
         </div>
 
         <footer class="game-footer">
-          <div class="tip"><span class="tip-icon">✦</span><span>越稳，橘皮越长。太快或偏得太多都会断。</span></div>
+          <div class="tip"><span class="tip-icon">✦</span><span>每局路线随机；偏得越多，橘皮越容易断。</span></div>
           <button class="share-link" id="shareButton" type="button" hidden>分享成绩 <span aria-hidden="true">↗</span></button>
         </footer>
       </section>
