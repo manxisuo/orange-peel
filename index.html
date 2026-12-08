@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8eb" />
+    <meta name="description" content="按住橘子，慢慢向下剥。看看你能剥出多长的一整条橘子皮。" />
+    <title>橘皮不断 — 一口气剥出一整条</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='53' r='38' fill='%23f28a21'/%3E%3Cpath d='M50 18c7-13 23-13 30-8-5 12-17 17-30 8' fill='%234c8c52'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="橘皮不断首页">
+          <span class="brand-mark" aria-hidden="true">橘</span>
+          <span>橘皮不断</span>
+        </a>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启声音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg>
+          <span>声音</span>
+        </button>
+      </header>
+
+      <section class="game-card" aria-labelledby="gameTitle">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">一根手指 · 一口气</p>
+            <h1 id="gameTitle">把橘子皮，<span>完整地</span>剥下来。</h1>
+            <p class="subtitle">别着急，慢慢来。断了就要从头再剥。</p>
+          </div>
+          <div class="best-chip" aria-label="个人最好成绩">
+            <span class="best-label">我的最长</span>
+            <strong id="bestValue">—</strong>
+          </div>
+        </div>
+
+        <div class="play-area" id="playArea">
+          <div class="sun-glow" aria-hidden="true"></div>
+          <div class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">准备好了吗？</span></div>
+
+          <svg class="orange-scene" id="orangeScene" viewBox="0 0 360 390" role="img" aria-label="一颗等待剥开的新鲜橘子">
+            <defs>
+              <radialGradient id="orangeGrad" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#ffc85e"/><stop offset=".55" stop-color="#ff9b2e"/><stop offset="1" stop-color="#e96818"/></radialGradient>
+              <radialGradient id="innerGrad" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffe1a2"/><stop offset=".65" stop-color="#ffc05a"/><stop offset="1" stop-color="#ed8a27"/></radialGradient>
+              <linearGradient id="peelGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffba4d"/><stop offset=".5" stop-color="#ff9428"/><stop offset="1" stop-color="#ee741d"/></linearGradient>
+              <filter id="fruitShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+              <clipPath id="fruitClip"><path d="M180 84c-14-11-32-13-48-7-47 16-73 61-70 111 3 58 46 101 111 104 65 3 118-39 124-99 6-57-31-108-82-119-13-3-24 0-35 10Z"/></clipPath>
+            </defs>
+            <ellipse cx="184" cy="304" rx="104" ry="18" fill="#9d5419" opacity=".17" filter="url(#fruitShadow)"/>
+            <path class="fruit-base" d="M180 84c-14-11-32-13-48-7-47 16-73 61-70 111 3 58 46 101 111 104 65 3 118-39 124-99 6-57-31-108-82-119-13-3-24 0-35 10Z" fill="url(#innerGrad)"/>
+            <g clip-path="url(#fruitClip)">
+              <path id="exposedArea" d="" fill="#fff0cc" opacity=".9"/>
+              <path id="fruitSurface" d="M180 84c-14-11-32-13-48-7-47 16-73 61-70 111 3 58 46 101 111 104 65 3 118-39 124-99 6-57-31-108-82-119-13-3-24 0-35 10Z" fill="url(#orangeGrad)"/>
+              <g class="pore-dots" fill="#d96d20" opacity=".22">
+                <circle cx="111" cy="130" r="2"/><circle cx="141" cy="110" r="1.7"/><circle cx="212" cy="112" r="2"/><circle cx="248" cy="143" r="1.8"/><circle cx="91" cy="174" r="1.8"/><circle cx="122" cy="193" r="2"/><circle cx="225" cy="188" r="1.6"/><circle cx="263" cy="211" r="2"/><circle cx="150" cy="250" r="1.7"/><circle cx="195" cy="266" r="2"/><circle cx="88" cy="221" r="1.5"/><circle cx="178" cy="143" r="1.5"/><circle cx="235" cy="238" r="1.5"/>
+              </g>
+              <path d="M105 123c16-17 39-26 59-25" fill="none" stroke="#fff0d0" stroke-width="8" stroke-linecap="round" opacity=".22"/>
+            </g>
+            <path d="M176 86c2-12 6-21 15-27" fill="none" stroke="#99602b" stroke-width="8" stroke-linecap="round"/>
+            <path d="M188 59c16-17 36-17 47-8-8 19-26 27-47 17" fill="#56894c"/>
+            <path d="M190 65c14-4 27-8 40-13" fill="none" stroke="#a4bb70" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            <path id="peelStrip" d="M180 82 C135 99 103 136 100 174 C95 222 132 257 178 266 C226 276 262 240 252 198 C246 164 219 147 191 152 C169 157 161 177 168 193 C173 204 188 206 195 199 C201 192 197 184 191 184 C186 184 185 190 189 192 C215 202 235 225 246 258 C260 300 290 309 313 335" fill="none" stroke="url(#peelGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="peelHighlight" d="M180 82 C135 99 103 136 100 174 C95 222 132 257 178 266 C226 276 262 240 252 198 C246 164 219 147 191 152 C169 157 161 177 168 193 C173 204 188 206 195 199 C201 192 197 184 191 184 C186 184 185 190 189 192 C215 202 235 225 246 258 C260 300 290 309 313 335" fill="none" stroke="#ffd282" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <g id="tearMark" opacity="0"><path d="M156 181l12-8-2 12 13-3-9 11" fill="none" stroke="#ba4b20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 196l-9 8m44-34 8-9" stroke="#ba4b20" stroke-width="3" stroke-linecap="round"/></g>
+          </svg>
+
+          <div class="measure" aria-live="polite">
+            <strong id="lengthValue">0<span> cm</span></strong>
+            <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+            <span class="meter-caption" id="meterCaption">完整度 0%</span>
+          </div>
+
+          <button class="start-button" id="startButton" type="button">
+            <span class="button-icon" aria-hidden="true">↓</span>
+            <span id="buttonLabel">开始剥橘子</span>
+          </button>
+          <p class="gesture-hint" id="gestureHint">按住橘子，稳稳地向下拖</p>
+        </div>
+
+        <footer class="game-footer">
+          <div class="tip"><span class="tip-icon">✦</span><span>越稳，橘皮越长。太快或偏得太多都会断。</span></div>
+          <button class="share-link" id="shareButton" type="button" hidden>分享成绩 <span aria-hidden="true">↗</span></button>
+        </footer>
+      </section>
+
+      <p class="closing-line">今天的橘子，剥得漂亮一点。<span>🍊</span></p>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
