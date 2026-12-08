@@ -73,10 +73,17 @@
   function failRun(reason) {
     if (state !== 'active') return;
     pointerId = null;
+    const score = Math.round(progress * 55);
+    if (score > longest) {
+      longest = score;
+      localStorage.setItem('orange-peel-best', String(longest));
+      bestValue.textContent = `${longest} cm`;
+    }
     tearMark.setAttribute('opacity', '1');
     setState('broken', reason);
     gestureHint.textContent = '松开手指，看看这次剥了多长';
     buttonLabel.textContent = '再剥一次';
+    shareButton.hidden = false;
     playTone(145, .12, 'sawtooth');
   }
 
@@ -153,7 +160,7 @@
     failRun('中途松手啦，橘皮断开了');
   }
 
-  function makeShareCard() {
+  function makeShareCard(score) {
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1350;
@@ -193,10 +200,10 @@
     ctx.fillStyle = '#352819';
     ctx.textAlign = 'center';
     ctx.font = '800 104px sans-serif';
-    ctx.fillText('55 cm', 540, 850);
+    ctx.fillText(`${score} cm`, 540, 850);
     ctx.fillStyle = '#d98227';
     ctx.font = '700 40px sans-serif';
-    ctx.fillText('完整度 100%', 540, 925);
+    ctx.fillText(`完整度 ${Math.round(progress * 100)}%`, 540, 925);
     ctx.fillStyle = '#92816a';
     ctx.font = '400 30px sans-serif';
     ctx.fillText('你能剥得比我更长吗？', 540, 1040);
@@ -208,9 +215,10 @@
   }
 
   async function shareScore() {
-    const scoreText = `我一口气剥出了 55 厘米完整橘子皮！你能剥得比我更长吗？`;
+    const score = Math.round(progress * 55);
+    const scoreText = `我一口气剥出了 ${score} 厘米橘子皮！你能剥得比我更长吗？`;
     try {
-      const blob = await makeShareCard();
+      const blob = await makeShareCard(score);
       const file = blob && new File([blob], '橘皮不断-成绩.png', { type: 'image/png' });
       if (file && navigator.canShare?.({ files: [file] }) && navigator.share) {
         await navigator.share({ title: '橘皮不断', text: scoreText, files: [file] });
