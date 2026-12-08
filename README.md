@@ -4,9 +4,9 @@
 
 ## 玩法
 
-- 点「开始剥橘子」，再按住橘子向下拖动。
-- 放慢速度并保持方向稳定；太快、偏移过多或中途松手都会让橘皮断开。
-- 完成后可生成并分享成绩图。个人最长成绩保存在当前浏览器的 `localStorage` 中。
+- 点「开始新一局」，按住橘子顶部亮点，沿着本局生成的弯曲虚线向下滑。
+- 路线每局随机；转弯偏离、拉得太快、往回滑或中途松手都会让橘皮断开。
+- 每颗橘子的可剥长度也会变化。失败或成功后都能生成成绩图；个人最长成绩保存在当前浏览器的 `localStorage` 中。
 
 ## 本地试玩
 
@@ -14,4 +14,4 @@
 
 ## GitHub Pages
 
-工作流位于 `.github/workflows/deploy.yml`。在仓库 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。之后推送 `main` 分支即可自动部署。
+工作流位于 `.github/workflows/deploy.yml`。首次运行会自动启用 GitHub Pages，之后推送 `main` 分支即可自动部署。如果仓库策略阻止工作流启用 Pages，在仓库 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions** 后重试。
