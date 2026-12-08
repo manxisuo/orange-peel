@@ -28,6 +28,7 @@ h1 span{color:#e88324}
 .play-area[data-state="broken"] .status-dot{background:#d86c43;box-shadow:0 0 0 3px rgba(216,108,67,.14)}
 .orange-scene{width:min(330px,75vw);height:auto;overflow:visible;margin-top:0;cursor:grab;touch-action:none;transition:transform .25s;filter:drop-shadow(0 14px 13px rgba(148,91,28,.07))}
 .orange-scene:active{cursor:grabbing}
+.orange-scene #routeDot{filter:drop-shadow(0 2px 4px rgba(112,70,22,.25))}
 .play-area[data-state="active"] .orange-scene{animation:fruit-wobble 1.7s ease-in-out infinite}
 .measure{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:min(240px,66%);text-align:center;pointer-events:none}
 .measure strong{display:block;font-size:25px;letter-spacing:-.04em;color:#49351f;line-height:1.2}
